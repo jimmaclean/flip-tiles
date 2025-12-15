@@ -29,20 +29,16 @@ const setup = () => {
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "ArrowLeft" || e.key === "h") {
-      // moveSq("left");
-      moveSq1("left");
+      moveSq("left");
     }
     if (e.key === "ArrowRight" || e.key === "l") {
-      // moveSq("right");
-      moveSq1("right");
+      moveSq("right");
     }
     if (e.key === "ArrowUp" || e.key === "k") {
-      // moveSq("up");
-      moveSq1("up");
+      moveSq("up");
     }
     if (e.key === "ArrowDown" || e.key === "j") {
-      // moveSq("down");
-      moveSq1("down");
+      moveSq("down");
     }
   });
 
@@ -100,7 +96,8 @@ const getNextSq = (loc: Vector, dir: Direction): Vector => {
 
   return [row, col];
 };
-const moveSq1 = (dir: Direction) => {
+
+const moveSq = (dir: Direction) => {
   const snakeHead = snakeCords[0];
   const nextSnake = [getNextSq(snakeHead, dir)];
   paintSq(nextSnake[0]);
@@ -115,40 +112,6 @@ const moveSq1 = (dir: Direction) => {
     }
   }
   snakeCords = nextSnake;
-};
-const moveSq = (dir: Direction) => {
-  if (dir === "left") {
-    if (selectedCol === 0) {
-      selectedCol = COLS_COUNT - 1;
-    } else {
-      selectedCol = selectedCol - 1;
-    }
-  }
-
-  if (dir === "right") {
-    if (selectedCol === COLS_COUNT - 1) {
-      selectedCol = 0;
-    } else {
-      selectedCol = selectedCol + 1;
-    }
-  }
-
-  if (dir === "up") {
-    if (selectedRow === 0) {
-      selectedRow = ROWS_COUNT - 1;
-    } else {
-      selectedRow = selectedRow - 1;
-    }
-  }
-
-  if (dir === "down") {
-    if (selectedRow === ROWS_COUNT - 1) {
-      selectedRow = 0;
-    } else {
-      selectedRow = selectedRow + 1;
-    }
-  }
-  selectSq(selectedRow, selectedCol);
 };
 
 setup();
