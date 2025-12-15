@@ -8,14 +8,13 @@ let selectedCol = 0;
 let lastRow = selectedRow;
 let lastCol = selectedCol;
 
-let snakeLength = 2;
-const snakeCords: [number, number][] = [[selectedRow, selectedCol]];
+// let snakeLength = 2;
+// const snakeCords: [number, number][] = [[selectedRow, selectedCol]];
 
 const setup = () => {
   if (!grid) return;
 
   grid.style.cssText += `--grid-cols:${cols};--grid-rows:${rows};`;
-  selectSq(selectedRow, selectedCol);
 
   for (let i = 0; i < rows; i++) {
     const rowStorage = [];
@@ -42,6 +41,8 @@ const setup = () => {
       moveSq("down");
     }
   });
+
+  selectSq(selectedRow, selectedCol);
 };
 
 const selectSq = (row: number, col: number) => {
