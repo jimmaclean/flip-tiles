@@ -1,6 +1,6 @@
 const grid = document.getElementById("grid");
-const cols = 8;
-const rows = 8;
+const cols = 16;
+const rows = 16;
 grid.style.cssText += `--grid-cols:${cols};--grid-rows:${rows};`;
 
 const storage = [];
