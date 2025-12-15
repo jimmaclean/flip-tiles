@@ -1,8 +1,40 @@
+* {
+  box-sizing: border-box;
+}
 html {
   color-scheme: light dark;
-  font-family: system-ui;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  font-family: sans-serif;
   height: 100%;
+  margin: 0;
+  padding: 0;
+}
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+.layout {
+  height: 100%;
+  padding: 1rem;
+}
+
+.gr {
+  --grid-cols: 3;
+  --grid-rows: 3;
+  /* height: 100%; */
+  aspect-ratio: 1 / 1;
+  display: grid;
+  gap: 0.25rem;
+  grid-template-columns: repeat(var(--grid-cols), 1fr);
+  grid-template-rows: repeat(var(--grid-rows), 1fr);
+}
+
+.sq {
+  display: block;
+  min-height: 10px;
+  outline: 1px solid hotpink;
+  height: 100%;
+}
+.sq.selected{
+  background-color: aqua;
 }
