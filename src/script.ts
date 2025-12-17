@@ -1,4 +1,5 @@
 const grid = document.getElementById("grid");
+const t9 = document.getElementById("t9-control");
 const COLS_COUNT = 16;
 const ROWS_COUNT = 16;
 
@@ -6,13 +7,13 @@ type Direction = "left" | "right" | "up" | "down";
 type Vector = [number, number];
 
 const storage: HTMLElement[][] = [];
-let selectedRow = Math.floor((COLS_COUNT - 1) / 2);
-let selectedCol = Math.floor((ROWS_COUNT - 1) / 2);
-let lastRow = selectedRow;
-let lastCol = selectedCol;
+let startSq: Vector = [
+  Math.floor((COLS_COUNT - 1) / 2),
+  Math.floor((ROWS_COUNT - 1) / 2),
+];
 
 let snakeLength = 3;
-let snakeCords: Vector[] = [[selectedRow, selectedCol]];
+let snakeCords: Vector[] = [startSq];
 let prize: Vector;
 
 const setup = () => {
@@ -46,21 +47,37 @@ const setup = () => {
     }
   });
 
-  selectSq(selectedRow, selectedCol);
-  setPrizeSq();
-};
+  if (t9) {
+    t9.addEventListener("keydown", (e) => {
+      e.preventDefault();
+      if (e.key === "4") {
+        moveSq("left");
+      }
+      if (e.key === "6") {
+        moveSq("right");
+      }
+      if (e.key === "2") {
+        moveSq("up");
+      }
+      if (e.key === "8") {
+        moveSq("down");
+      }
+    });
+  }
 
-const selectSq = (row: number, col: number) => {
-  storage[lastRow][lastCol].classList.remove("selected");
-  storage[row][col].classList.add("selected");
-  lastRow = row;
-  lastCol = col;
+  paintHeadSq(startSq);
+  setPrizeSq();
 };
 
 const paintSq = (loc: Vector) =>
   storage[loc[0]][loc[1]].classList.add("selected");
 const clearSq = (loc: Vector) =>
   storage[loc[0]][loc[1]].classList.remove("selected");
+
+const paintHeadSq = (loc: Vector) =>
+  storage[loc[0]][loc[1]].classList.add("head");
+const clearHeadSq = (loc: Vector) =>
+  storage[loc[0]][loc[1]].classList.remove("head");
 
 const paintPrizeSq = (loc: Vector) =>
   storage[loc[0]][loc[1]].classList.add("prize");
@@ -157,7 +174,7 @@ const moveSq = (dir: Direction) => {
   const nextSq = getNextSq(snakeHead, dir);
   if (isValidMove(nextSq)) {
     const nextSnake = [nextSq];
-    paintSq(nextSnake[0]);
+    paintHeadSq(nextSnake[0]);
 
     if (isPrizeMove(nextSq)) {
       setPrizeSq();
@@ -169,6 +186,9 @@ const moveSq = (dir: Direction) => {
       if (index < snakeLength - 1) {
         nextSnake.push(sq);
         paintSq(sq);
+        if (index === 0) {
+          clearHeadSq(sq);
+        }
       } else {
         clearSq(sq);
       }

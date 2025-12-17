@@ -22,27 +22,38 @@ body {
   --grid-cols: 3;
   --grid-rows: 3;
   max-height: 100%;
-  max-width: 100%;
   margin: 0 auto;
-  aspect-ratio: 1 / 1;
   display: grid;
   gap: 0.25rem;
   grid-template-columns: repeat(var(--grid-cols), 1fr);
   grid-template-rows: repeat(var(--grid-rows), 1fr);
+  aspect-ratio: 1 ;
 }
-
 .sq {
   display: block;
   min-height: 10px;
-  outline: 1px solid hotpink;
+  outline: 1px solid rgba(230, 215, 223, 0.98);
   height: 100%;
 }
 .sq.selected{
-  background-color: aqua;
+  background-color: rgb(34, 235, 235);
+}
+.sq.head{
+  background-color: rgb(18, 134, 142);
 }
 .sq.error {
   background-color: red;
 }
 .sq.prize {
-  background-color: blue;
+  background-color: rgb(228, 247, 27);
+}
+
+.t9-control {
+  height: 100%;
+  width: 100%;
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
 }
