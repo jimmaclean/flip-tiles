@@ -75,11 +75,10 @@ const errorSq = (loc: Vector) => {
 
 const setPrizeSq = () => {
   const nextPrizeSq = generatePrize();
-  if (!prize) {
-    paintPrizeSq(nextPrizeSq);
-  } else {
+  if (prize) {
     clearPrizeSq(prize);
   }
+  paintPrizeSq(nextPrizeSq);
   prize = nextPrizeSq;
 };
 
@@ -136,7 +135,12 @@ const generatePrize = (): Vector => {
 const getRandomInt = (max: number): number => {
   return Math.floor(Math.random() * max);
 };
+const isPrizeMove = (nextSq: Vector): boolean => {
+  const [row, col] = nextSq;
+  const [prizeRow, prizeCol] = prize;
 
+  return row === prizeRow && col === prizeCol;
+};
 const isValidMove = (nextSq: Vector): boolean => {
   const [nextRow, nextCol] = nextSq;
   for (let index = 0; index < snakeCords.length; index++) {
@@ -155,9 +159,10 @@ const moveSq = (dir: Direction) => {
     const nextSnake = [nextSq];
     paintSq(nextSnake[0]);
 
-    // if(isPrizeSq()) {
-
-    // }
+    if (isPrizeMove(nextSq)) {
+      setPrizeSq();
+      snakeLength++;
+    }
 
     for (let index = 0; index < snakeCords.length; index++) {
       const sq = snakeCords[index];
