@@ -40,3 +40,9 @@ body {
 .sq.selected{
   background-color: aqua;
 }
+.sq.error {
+  background-color: red;
+}
+.sq.prize {
+  background-color: blue;
+}

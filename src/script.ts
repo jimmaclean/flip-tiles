@@ -2,14 +2,18 @@ const grid = document.getElementById("grid");
 const COLS_COUNT = 16;
 const ROWS_COUNT = 16;
 
+type Direction = "left" | "right" | "up" | "down";
+type Vector = [number, number];
+
 const storage: HTMLElement[][] = [];
-let selectedRow = 0;
-let selectedCol = 0;
+let selectedRow = Math.floor((COLS_COUNT - 1) / 2);
+let selectedCol = Math.floor((ROWS_COUNT - 1) / 2);
 let lastRow = selectedRow;
 let lastCol = selectedCol;
 
 let snakeLength = 3;
-let snakeCords: [number, number][] = [[selectedRow, selectedCol]];
+let snakeCords: Vector[] = [[selectedRow, selectedCol]];
+let prize: Vector;
 
 const setup = () => {
   if (!grid) return;
@@ -43,9 +47,8 @@ const setup = () => {
   });
 
   selectSq(selectedRow, selectedCol);
+  setPrizeSq();
 };
-type Direction = "left" | "right" | "up" | "down";
-type Vector = [number, number];
 
 const selectSq = (row: number, col: number) => {
   storage[lastRow][lastCol].classList.remove("selected");
@@ -58,6 +61,27 @@ const paintSq = (loc: Vector) =>
   storage[loc[0]][loc[1]].classList.add("selected");
 const clearSq = (loc: Vector) =>
   storage[loc[0]][loc[1]].classList.remove("selected");
+
+const paintPrizeSq = (loc: Vector) =>
+  storage[loc[0]][loc[1]].classList.add("prize");
+const clearPrizeSq = (loc: Vector) =>
+  storage[loc[0]][loc[1]].classList.remove("prize");
+
+const errorSq = (loc: Vector) => {
+  const sq = storage[loc[0]][loc[1]];
+  sq.classList.add("error");
+  setTimeout(() => sq.classList.remove("error"), 200);
+};
+
+const setPrizeSq = () => {
+  const nextPrizeSq = generatePrize();
+  if (!prize) {
+    paintPrizeSq(nextPrizeSq);
+  } else {
+    clearPrizeSq(prize);
+  }
+  prize = nextPrizeSq;
+};
 
 const getNextSq = (loc: Vector, dir: Direction): Vector => {
   const [row, col] = loc;
@@ -97,21 +121,57 @@ const getNextSq = (loc: Vector, dir: Direction): Vector => {
   return [row, col];
 };
 
-const moveSq = (dir: Direction) => {
-  const snakeHead = snakeCords[0];
-  const nextSnake = [getNextSq(snakeHead, dir)];
-  paintSq(nextSnake[0]);
+const generatePrize = (): Vector => {
+  let randomSq: Vector = [
+    getRandomInt(ROWS_COUNT - 1),
+    getRandomInt(COLS_COUNT - 1),
+  ];
+  if (isValidMove(randomSq)) {
+    return randomSq;
+  } else {
+    return generatePrize();
+  }
+};
 
+const getRandomInt = (max: number): number => {
+  return Math.floor(Math.random() * max);
+};
+
+const isValidMove = (nextSq: Vector): boolean => {
+  const [nextRow, nextCol] = nextSq;
   for (let index = 0; index < snakeCords.length; index++) {
-    const sq = snakeCords[index];
-    if (index < snakeLength - 1) {
-      nextSnake.push(sq);
-      paintSq(sq);
-    } else {
-      clearSq(sq);
+    const [row, col] = snakeCords[index];
+    if (row === nextRow && col === nextCol) {
+      return false;
     }
   }
-  snakeCords = nextSnake;
+  return true;
+};
+
+const moveSq = (dir: Direction) => {
+  const snakeHead = snakeCords[0];
+  const nextSq = getNextSq(snakeHead, dir);
+  if (isValidMove(nextSq)) {
+    const nextSnake = [nextSq];
+    paintSq(nextSnake[0]);
+
+    // if(isPrizeSq()) {
+
+    // }
+
+    for (let index = 0; index < snakeCords.length; index++) {
+      const sq = snakeCords[index];
+      if (index < snakeLength - 1) {
+        nextSnake.push(sq);
+        paintSq(sq);
+      } else {
+        clearSq(sq);
+      }
+    }
+    snakeCords = nextSnake;
+  } else {
+    errorSq(snakeHead);
+  }
 };
 
 setup();
