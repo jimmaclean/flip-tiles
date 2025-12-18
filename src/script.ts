@@ -194,6 +194,11 @@ const moveSq = (dir: Direction) => {
       }
     }
     snakeCords = nextSnake;
+
+    if (isPrizeMove(nextSq)) {
+      setPrizeSq();
+      snakeLength++;
+    }
   } else {
     errorSq(snakeHead);
   }
