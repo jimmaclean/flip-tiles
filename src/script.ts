@@ -1,7 +1,7 @@
 const grid = document.getElementById("grid");
 const t9 = document.getElementById("t9-control");
-const COLS_COUNT = 16;
-const ROWS_COUNT = 16;
+const COLS_COUNT = 4;
+const ROWS_COUNT = 4;
 
 type Direction = "left" | "right" | "up" | "down";
 type Vector = [number, number];
@@ -150,7 +150,7 @@ const generatePrize = (): Vector => {
 };
 
 const getRandomInt = (max: number): number => {
-  return Math.floor(Math.random() * max);
+  return Math.floor(Math.random() * (max + 1));
 };
 const isPrizeMove = (nextSq: Vector): boolean => {
   const [row, col] = nextSq;
@@ -175,11 +175,6 @@ const moveSq = (dir: Direction) => {
   if (isValidMove(nextSq)) {
     const nextSnake = [nextSq];
     paintHeadSq(nextSnake[0]);
-
-    if (isPrizeMove(nextSq)) {
-      setPrizeSq();
-      snakeLength++;
-    }
 
     for (let index = 0; index < snakeCords.length; index++) {
       const sq = snakeCords[index];
